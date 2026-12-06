@@ -1,0 +1,5 @@
+[
+  {"type": "function", "name": "asset", "inputs": [], "outputs": [{"name": "p0", "type": "address"}], "stateMutability": "view"},
+  {"type": "function", "name": "deposit", "inputs": [{"name": "p0", "type": "uint256"}, {"name": "p1", "type": "address"}], "outputs": [{"name": "p0", "type": "uint256"}], "stateMutability": "nonpayable"},
+  {"type": "function", "name": "supportsInterface", "inputs": [{"name": "p0", "type": "bytes4"}], "outputs": [{"name": "p0", "type": "bool"}], "stateMutability": "view"}
+]
