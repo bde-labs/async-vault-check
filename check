@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -u
+cd "$(dirname "$0")" || exit 1
+export PYTHONDONTWRITEBYTECODE=1
+fail=0
+python3 -B -m unittest discover -s tests -t . || fail=1
+expect() {
+  want=$1
+  shift
+  python3 -B -m async_vault_check "$@" >/dev/null 2>&1
+  code=$?
+  [ "$code" -eq "$want" ] || { echo "expected exit $want for: $*, got $code"; fail=1; }
+}
+expect 0 samples/fully_async.json --supports 0xe3bc4e65,0xce3bbe50,0x620ee8e4,0x2f0a18c5 --share-abi samples/share_token.json
+expect 0 samples/sync_vault.json
+expect 1 samples/async_deposit.json --supports 0xe3bc4e65,0xce3bbe50,0x620ee8e4
+expect 1 samples/broken.json --supports 3a2f2433,0xA8D5FD65 --share-abi samples/fully_async.json
+expect 2 samples/not_an_abi.json
+expect 2 samples/missing.json
+expect 2 --bogus
+if [ $fail -eq 0 ]; then echo "check: ok"; else echo "check: FAILED"; fi
+exit $fail
